@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Payment</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-image: url("BG image.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* .container {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    } */
+
+     .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #aa1d1d;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    /* Header */
+    /* .header {
+      background: #4f46e5;
+      color: white;
+      padding: 25px 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 600;
+    } */
+ .header {
+      background: #003087; /* RRB/Indian Railways blue */
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .header h1 span{
+      color: rgb(192, 233, 95);
+    }
+    .header p {
+      font-size: 1.1rem;
+    }
+
+
+     .logo01 img{
+  border-radius: 15px;
+ 
+    }
+
+    .logo01 img:hover{
+     border-style: groove;
+      border-bottom: 5px;
+      border-top: 5px;
+      border: 2px dotted rgb(158, 56, 136);
+      box-shadow: 0px 0px 10px rgb(227, 216, 216);
+    }
+
+    .amount {
+      font-size: 36px;
+      font-weight: 700;
+      margin: 12px 0 8px;
+    }
+
+    .order-id {
+      opacity: 0.9;
+      font-size: 15px;
+    }
+
+    /* Content */
+    .content {
+      padding: 30px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 15px;
+    }
+
+    /* Payment Methods */
+    .payment-methods {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .method {
+      flex: 1;
+      padding: 14px 10px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .method:hover {
+      border-color: #6366f1;
+    }
+
+    .method.active {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      color: #4f46e5;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #4f46e5;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    /* Order Summary */
+    .order-summary {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 25px 0;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: 700;
+      border-top: 2px solid #e5e7eb;
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    /* Pay Button */
+    .pay-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .secure {
+      text-align: center;
+      margin-top: 25px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    .lock { color: #10b981; }
+  </style>
+</head>
+<body>
+
+  <!-- <div class="container"> -->
+    <!-- Header
+    <div class="header">
+      <h1>Secure Checkout</h1> -->
+      <!-- <div class="amount">₹1,499</div>
+      <p class="order-id">Order ID: #ORD-987654</p>
+    </div> -->
+
+    <div class="container">
+  <div class="header">
+    <div class="logo01">
+      <img src="apnamart.jfif" alt="apnaa mart">
+    </div>
+    <h1><span>Apnaa</span>Mart</h1>
+    <p>Product Price Payment - CEN XX/2026</p>
+  </div>
+
+    <div class="content">
+
+      <h2 class="section-title">Payment Method</h2>
+      
+      <!-- Payment Methods -->
+      <div class="payment-methods">
+        <div class="method active" data-method="card"> Credit / Debit Card</div>
+        <div class="method" data-method="upi"> UPI</div>
+      </div>
+
+      <!-- Card Form -->
+      <div id="card-form">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="card-number" maxlength="19" placeholder="1234 5678 9012 3456"/>
+        </div>
+
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" id="card-name" placeholder="Vikas Sharma"/>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" id="expiry" maxlength="5" placeholder="MM/YY"/>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="password" id="cvv" maxlength="4" placeholder="123"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI Form -->
+      <div id="upi-form" style="display: none;">
+        <div class="form-group">
+          <label>UPI ID</label>
+          <input type="text" placeholder="yourname@okaxis / @paytm / @gpay" />
+        </div>
+        <p style="color:#6b7280; font-size:14px;">You will get a payment request on your UPI app</p>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h3 class="section-title" style="margin-bottom:15px;">Order Summary</h3>
+        <div class="summary-item">
+          <span>Course / Product</span>
+          <span>₹1,499</span>
+        </div>
+        <div class="summary-item">
+          <span>GST (18%)</span>
+          <span>₹270</span>
+        </div>
+        <div class="summary-item total">
+          <span>Total Amount</span>
+          <span>₹1,769</span>
+        </div>
+      </div>
+
+      <button class="pay-btn" onclick="processPayment()">
+        Pay ₹1,769 Securely
+      </button>
+
+      <div class="secure">
+       <p class="note">
+      Note: After successful payment, you will get confirmation via SMS/Email. Do not refresh/close window during payment. In case of failure, amount will be refunded automatically within 5-7 working days.
+    </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Switch Payment Method
+    document.querySelectorAll('.method').forEach(method => {
+      method.addEventListener('click', () => {
+        document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
+        method.classList.add('active');
+
+        const isCard = method.getAttribute('data-method') === 'card';
+        document.getElementById('card-form').style.display = isCard ? 'block' : 'none';
+        document.getElementById('upi-form').style.display = isCard ? 'none' : 'block';
+      });
+    });
+
+    // Card Number Formatting
+    document.getElementById('card-number').addEventListener('input', function(e) {
+      let val = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+      e.target.value = val.match(/.{1,4}/g)?.join(' ') || '';
+    });
+
+    // Expiry Date Formatting
+    document.getElementById('expiry').addEventListener('input', function(e) {
+      let val = e.target.value.replace(/\D/g, '');
+      if (val.length > 2) val = val.slice(0,2) + '/' + val.slice(2,4);
+      e.target.value = val;
+    });
+
+    // CVV Only Numbers
+    document.getElementById('cvv').addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    // Process Payment
+    function processPayment() {
+      const btn = document.querySelector('.pay-btn');
+      btn.innerHTML = 'Processing Payment...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        alert(' Payment Successful!\n\nThank you for your purchase, Vikas!');
+        btn.innerHTML = ' Payment Completed';
+        btn.style.background = '#10b981';
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
